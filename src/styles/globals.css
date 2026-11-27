@@ -1,0 +1,227 @@
+@import 'tailwindcss';
+@import './tokens.css';
+
+@theme {
+  --color-pine-teal: #1a402e;
+  --color-medium-jungle: #2ba84a;
+  --color-lime-moss: #aebc28;
+  --color-alice-blue: #d6e3e9;
+  --color-onyx: #090e0a;
+
+  --color-paper: #f2f6f6;
+  --color-paper-alt: #e3ecef;
+  --color-surface-base: #f2f6f6;
+  --color-surface-elevated: #ffffff;
+  --color-surface-subtle: #e3ecef;
+  --color-surface-industrial: #111c16;
+
+  --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-editorial: 'Fraunces', Georgia, serif;
+  --font-sans: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--pps-font-sans);
+    color: var(--pps-text-primary);
+    background-color: var(--pps-paper);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    overflow-x: clip;
+    line-height: 1.6;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--pps-font-display);
+    letter-spacing: -0.025em;
+  }
+
+  ::selection {
+    background: var(--pps-lime-moss);
+    color: var(--pps-onyx);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--pps-medium-jungle);
+    outline-offset: 3px;
+  }
+}
+
+/* ==========================================================================
+ * Componentes tipográficos e estruturais do sistema editorial
+ * ========================================================================== */
+@layer components {
+  .pps-display {
+    font-family: var(--pps-font-display);
+    font-weight: 700;
+    font-size: var(--pps-text-display);
+    line-height: 0.94;
+    letter-spacing: -0.045em;
+    text-wrap: balance;
+  }
+
+  .pps-h2 {
+    font-family: var(--pps-font-display);
+    font-weight: 600;
+    font-size: var(--pps-text-h2);
+    line-height: 1;
+    letter-spacing: -0.038em;
+    text-wrap: balance;
+  }
+
+  .pps-h2-compact {
+    font-size: var(--pps-text-h2-compact);
+    line-height: 1.04;
+  }
+
+  .pps-h3 {
+    font-family: var(--pps-font-display);
+    font-weight: 600;
+    font-size: var(--pps-text-h3);
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+  }
+
+  .pps-lead {
+    font-size: var(--pps-text-lead);
+    line-height: 1.6;
+    max-width: 52ch;
+  }
+
+  /* Dados técnicos, identificadores, legendas e números */
+  .pps-mono {
+    font-family: var(--pps-font-mono);
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    letter-spacing: 0.01em;
+  }
+
+  .pps-numeral {
+    font-family: var(--pps-font-mono);
+    font-weight: 500;
+    letter-spacing: -0.06em;
+    font-variant-numeric: tabular-nums;
+    line-height: 0.88;
+  }
+
+  /* Folha corrida: régua com código à esquerda e título da seção à direita */
+  .pps-folio {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1.5rem;
+    border-top: 1px solid currentColor;
+    padding-top: 0.75rem;
+    font-family: var(--pps-font-mono);
+    font-size: 0.8125rem;
+    line-height: 1.4;
+    letter-spacing: 0.01em;
+  }
+
+  /* Máscara de revelação tipográfica (animada por GSAP) */
+  .pps-mask {
+    display: block;
+    overflow: hidden;
+    padding-bottom: 0.12em;
+    margin-bottom: -0.12em;
+  }
+
+  /* Linha desenhada (scaleX) — origem à esquerda */
+  .pps-draw {
+    transform-origin: left center;
+  }
+
+  /* Ações — três tratamentos distintos conforme o contexto */
+  .pps-btn-solid {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    background: var(--pps-pine-teal);
+    color: #fff;
+    padding: 1rem 1.5rem;
+    font-family: var(--pps-font-display);
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    transition: background-color var(--pps-duration-base) var(--pps-ease-industrial);
+  }
+  .pps-btn-solid:hover {
+    background: var(--pps-onyx);
+  }
+  .pps-btn-solid svg,
+  .pps-link svg {
+    transition: transform var(--pps-duration-base) var(--pps-ease-industrial);
+  }
+  .pps-btn-solid:hover svg,
+  .pps-link:hover svg {
+    transform: translate(3px, 3px);
+  }
+
+  .pps-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--pps-font-display);
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    padding-block: 0.25rem;
+    background-image: linear-gradient(currentColor, currentColor);
+    background-repeat: no-repeat;
+    background-size: 100% 1px;
+    background-position: 0 100%;
+    transition: background-size var(--pps-duration-base) var(--pps-ease-industrial);
+  }
+  .pps-link:hover {
+    background-size: 100% 3px;
+  }
+
+  /* Textura de desenho técnico — somente na superfície industrial escura */
+  .pps-tech-grid-dark {
+    background-image:
+      linear-gradient(to right, rgba(214, 227, 233, 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(214, 227, 233, 0.045) 1px, transparent 1px);
+    background-size: 64px 64px;
+  }
+
+  /* Galeria: posicionamento assimétrico guiado por variáveis de coluna */
+  .pps-gallery-item {
+    grid-column: span 12;
+  }
+  @media (min-width: 768px) {
+    .pps-gallery-item {
+      grid-column: span var(--pps-span-md, 6);
+    }
+  }
+  @media (min-width: 1024px) {
+    .pps-gallery-item {
+      grid-column: var(--pps-col-start, auto) / span var(--pps-span, 4);
+      margin-top: var(--pps-offset, 0);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

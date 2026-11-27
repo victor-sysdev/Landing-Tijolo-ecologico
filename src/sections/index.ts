@@ -1,0 +1,9 @@
+export { GallerySection } from './Gallery';
+export { HeroSection } from './Hero';
+export { MethodologySection } from './Methodology';
+export { ProblemSection } from './Problem';
+export { ResearchSection } from './Research';
+export { ResultsSection } from './Results';
+export { SolutionSection } from './Solution';
+export { SupportSection } from './Support';
+export { TeamSection } from './Team';

@@ -1,0 +1,71 @@
+/* ==========================================================================
+ * PPS Design Tokens — Material, Ciência e Transformação
+ * Sistema editorial: papel frio, régua fina, números técnicos em escala.
+ * ========================================================================== */
+
+:root {
+  /* Paleta Oficial PPS (inalterada) */
+  --pps-pine-teal: #1a402e;
+  --pps-medium-jungle: #2ba84a;
+  --pps-lime-moss: #aebc28;
+  --pps-alice-blue: #d6e3e9;
+  --pps-onyx: #090e0a;
+
+  /* Superfícies — papel frio derivado do Alice Blue */
+  --pps-paper: #f2f6f6;
+  --pps-paper-alt: #e3ecef;
+  --pps-surface-base: #f2f6f6;
+  --pps-surface-elevated: #ffffff;
+  --pps-surface-subtle: #e3ecef;
+  --pps-surface-dark: #090e0a;
+  --pps-surface-industrial: #111c16;
+
+  /* Texto & Contraste (WCAG AA sobre papel e sobre onyx/pine) */
+  --pps-text-primary: #090e0a;
+  --pps-text-secondary: #2e3d35;
+  --pps-text-muted: #4a5b52;
+  --pps-text-inverse: #f2f6f6;
+  --pps-text-inverse-muted: #bccdc5;
+
+  /* Réguas estruturais */
+  --pps-rule: rgba(26, 64, 46, 0.3);
+  --pps-rule-soft: rgba(26, 64, 46, 0.14);
+  --pps-rule-inverse: rgba(214, 227, 233, 0.26);
+  --pps-rule-inverse-soft: rgba(214, 227, 233, 0.12);
+  --pps-border-subtle: rgba(26, 64, 46, 0.14);
+  --pps-border-strong: rgba(26, 64, 46, 0.32);
+  --pps-border-inverse: rgba(214, 227, 233, 0.18);
+
+  /* Tipografia — funções definidas */
+  --pps-font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --pps-font-editorial: 'Fraunces', Georgia, serif;
+  --pps-font-sans: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+  --pps-font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Escala tipográfica fluida */
+  --pps-text-display: clamp(3rem, 1.4rem + 5.6vw, 6.5rem);
+  --pps-text-h2: clamp(2.2rem, 1.35rem + 3.3vw, 4.5rem);
+  --pps-text-h2-compact: clamp(1.9rem, 1.3rem + 2.2vw, 3.25rem);
+  --pps-text-h3: clamp(1.35rem, 1.1rem + 1vw, 2rem);
+  --pps-text-numeral-xl: clamp(6rem, 2.5rem + 15vw, 16rem);
+  --pps-text-numeral-lg: clamp(2.75rem, 1.6rem + 3.6vw, 4.75rem);
+  --pps-text-lead: clamp(1.0625rem, 0.98rem + 0.4vw, 1.3125rem);
+
+  /* Ritmo vertical variável por importância da seção */
+  --pps-space-section-sm: clamp(3.5rem, 6vw, 5.5rem);
+  --pps-space-section-md: clamp(4.5rem, 8vw, 8rem);
+  --pps-space-section-lg: clamp(5.5rem, 11vw, 11rem);
+  --pps-space-section-xl: clamp(6.5rem, 15vw, 15rem);
+
+  /* Raios mínimos — a estética vem da régua, não do arredondamento */
+  --pps-radius-xs: 0;
+  --pps-radius-sm: 2px;
+  --pps-radius-md: 2px;
+  --pps-radius-lg: 4px;
+
+  /* Motion */
+  --pps-ease-industrial: cubic-bezier(0.22, 1, 0.36, 1);
+  --pps-duration-fast: 180ms;
+  --pps-duration-base: 320ms;
+  --pps-duration-slow: 640ms;
+}
